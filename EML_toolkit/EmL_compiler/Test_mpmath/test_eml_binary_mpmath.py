@@ -1,0 +1,105 @@
+from mpmath import mp
+
+mp.dps = 128
+
+
+def eml(x, y):
+    return mp.exp(x) - mp.log(y)
+
+
+def eml_f(x, y):
+    return eml(eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,y),1))),1)),eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,1),1))),1)),eml(eml(1,eml(eml(1,eml(1,eml(eml(1,x),1))),1)),1)),1)),1),1)
+
+
+def ref_plus(x, y): return x + y
+def ref_times(x, y): return x * y
+def ref_subtract(x, y): return x - y
+def ref_divide(x, y): return x / y
+def ref_power(x, y): return mp.power(x, y)
+def ref_logxy(x, y): return mp.log(y) / mp.log(x)
+def ref_avg(x, y): return (x + y) / 2
+def ref_hypot_xy(x, y): return mp.sqrt(x * x + y * y)
+
+
+def ref_fn(x, y):
+    return ref_power(x, y)
+
+
+def is_int_like(x):
+    return abs(x - mp.nint(x)) <= mp.mpf("1e-30")
+
+
+def in_domain(x, y):
+    return ((x > 0) or (x == 0 and y > 0) or (x < 0 and is_int_like(y)))
+
+
+x_step = mp.mpf("1")
+x_min = mp.mpf("-8")
+x_max = mp.mpf("-8")
+y_step = mp.mpf("1")
+y_min = mp.mpf("32")
+y_max = mp.mpf("32")
+x_steps = int(mp.nint((x_max - x_min) / x_step))
+y_steps = int(mp.nint((y_max - y_min) / y_step))
+
+worst_re_x = mp.mpf("0")
+worst_re_y = mp.mpf("0")
+worst_im_x = mp.mpf("0")
+worst_im_y = mp.mpf("0")
+worst_re_err = mp.mpf("0")
+worst_im_err = mp.mpf("0")
+sumsq_re = mp.mpf("0")
+sumsq_im = mp.mpf("0")
+n = 0
+n_out_of_domain = 0
+n_valid = 0
+n_nonfinite = 0
+
+for i in range(x_steps + 1):
+    x = x_max if i == x_steps else x_min + i * x_step
+    for j in range(y_steps + 1):
+        y = y_max if j == y_steps else y_min + j * y_step
+        n += 1
+        if not in_domain(x, y):
+            n_out_of_domain += 1
+            continue
+        z = eml_f(x, y)
+        ref = ref_fn(x, y)
+        if not (mp.isfinite(mp.re(z)) and mp.isfinite(mp.im(z)) and mp.isfinite(ref)):
+            n_nonfinite += 1
+            continue
+        re_err = mp.re(z) - ref
+        im_err = mp.im(z)
+
+        if abs(re_err) > abs(worst_re_err):
+            worst_re_err = re_err
+            worst_re_x = x
+            worst_re_y = y
+        if abs(im_err) > abs(worst_im_err):
+            worst_im_err = im_err
+            worst_im_x = x
+            worst_im_y = y
+
+        sumsq_re += re_err * re_err
+        sumsq_im += im_err * im_err
+        n_valid += 1
+
+print(f"expr        : Power[x,y]")
+print(f"function    : eml_f")
+print(f"reference   : mp.power(x, y)")
+print(f"range x     : [-8, -8], step=1")
+print(f"range y     : [32, 32], step=1")
+print(f"mp.dps      : {mp.dps}")
+print(f"samples     : {n}")
+print(f"out_of_domain: {n_out_of_domain}")
+print(f"valid       : {n_valid}")
+print(f"nonfinite   : {n_nonfinite}")
+print(
+    f"worst re err: {mp.nstr(worst_re_err, 25)} at x={mp.nstr(worst_re_x, 25)}, y={mp.nstr(worst_re_y, 25)}"
+)
+print(
+    f"worst im err: {mp.nstr(worst_im_err, 25)} at x={mp.nstr(worst_im_x, 25)}, y={mp.nstr(worst_im_y, 25)}"
+)
+if n_valid > 0:
+    print(f"rms re err  : {mp.nstr(mp.sqrt(sumsq_re / n_valid), 25)}")
+    print(f"rms im err  : {mp.nstr(mp.sqrt(sumsq_im / n_valid), 25)}")

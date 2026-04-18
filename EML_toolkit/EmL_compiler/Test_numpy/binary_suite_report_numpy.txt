@@ -1,0 +1,15 @@
+Binary EML Suite: numpy
+
+Testing on [-8, 8, 0.5]^2 grid
+
+Plus[x,y]            valid=1089/1089 out-of-real-domain=0    nonfinite=0   max|re|= 1.776e-15 @ (-8, -8)  max|im|= 9.797e-16 @ (-8, -8)
+Times[x,y]           valid=1089/1089 out-of-real-domain=0    nonfinite=0   max|re|= 7.816e-14 @ (-8, -8)  max|im|= 2.493e-14 @ (-5.5, 8)
+Subtract[x,y]        valid=1089/1089 out-of-real-domain=0    nonfinite=0   max|re|= 3.553e-15 @ (-8, -5.5)  max|im|= 1.959e-15 @ (-8, 8)
+Divide[x,y]          valid=1056/1056 out-of-real-domain=33   nonfinite=0   max|re|= 2.309e-14 @ (-8, -0.5)  max|im|= 3.032e-14 @ (-7.5, -0.5)
+Power[x,y]           valid= 816/816  out-of-real-domain=273  nonfinite=0   max|re|= 2.626e-07 @ (-8, 8)  max|im|= 2.549e-07 @ (-8, 8)
+Log[x,y]             valid= 240/240  out-of-real-domain=849  nonfinite=0   max|re|= 4.885e-15 @ (0.5, 7.5)  max|im|= 3.032e-15 @ (0.5, 8)
+Avg[x,y]             valid=1089/1089 out-of-real-domain=0    nonfinite=0   max|re|= 3.553e-15 @ (-8, -8)  max|im|= 9.797e-16 @ (-8, -8)
+Hypot[x,y]           valid=1089/1089 out-of-real-domain=0    nonfinite=0   max|re|= 1.243e-14 @ (-8, 8)  max|im|= 2.607e-14 @ (-8, -8)
+
+Worst real error : Power[x,y] -> 2.626e-07 at (x,y)=(-8, 8)
+Worst imag error : Power[x,y] -> 2.549e-07 at (x,y)=(-8, 8)

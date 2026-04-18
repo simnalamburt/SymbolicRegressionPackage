@@ -1,0 +1,26 @@
+Unary EML Suite: numpy
+
+Half[x]              valid=  65/65   nonfinite=0   max|re|=6.661e-16 @ -4 max|im|=2.449e-16 @ -4
+Minus[x]             valid=  65/65   nonfinite=0   max|re|=8.882e-16 @ -4 max|im|=9.797e-16 @ -4
+Log[x]               valid=  64/64   nonfinite=0   max|re|=2.220e-16 @ 0.25 max|im|=0.000e+00 @ 0
+Exp[x]               valid=  65/65   nonfinite=0   max|re|=0.000e+00 @ 0 max|im|=0.000e+00 @ 0
+Inv[x]               valid=  64/64   nonfinite=0   max|re|=1.776e-15 @ 0.125 max|im|=4.075e-15 @ 0.125
+Sqrt[x]              valid=  65/65   nonfinite=0   max|re|=2.220e-15 @ 8 max|im|=2.496e-16 @ 8
+Sqr[x]               valid=  65/65   nonfinite=0   max|re|=3.375e-14 @ -3.875 max|im|=5.292e-14 @ -4
+Cosh[x]              valid=  65/65   nonfinite=0   max|re|=2.487e-14 @ -4 max|im|=2.443e-14 @ -4
+Cos[x]               valid= 321/321  nonfinite=0   max|re|=5.107e-15 @ 19.875 max|im|=4.385e-15 @ -20
+Sinh[x]              valid=  65/65   nonfinite=0   max|re|=2.132e-14 @ -4 max|im|=1.547e-14 @ -4
+Sin[x]               valid= 321/321  nonfinite=0   max|re|=4.996e-15 @ 19.5 max|im|=4.833e-15 @ -18.75
+Tanh[x]              valid=  65/65   nonfinite=0   max|re|=2.442e-15 @ 3.875 max|im|=1.209e-15 @ -4
+Tan[x]               valid=  81/81   nonfinite=0   max|re|=2.665e-15 @ 1.0625 max|im|=6.314e-15 @ -1.25
+ArcSinh[x]           valid= 129/129  nonfinite=0   max|re|=1.461e-13 @ -7.75 max|im|=3.062e-13 @ -8
+ArcTanh[x]           valid= 191/191  nonfinite=0   max|re|=3.553e-15 @ 0.94 max|im|=2.243e-16 @ -0.95
+ArcSin[x]            valid= 201/201  nonfinite=0   max|re|=1.891e-08 @ -1 max|im|=3.199e-08 @ -1
+ArcCos[x]            valid= 201/201  nonfinite=0   max|re|=1.107e-08 @ 1 max|im|=1.107e-08 @ 1
+ArcTan[x]            valid= 129/129  nonfinite=0   max|re|=1.110e-15 @ 4.5 max|im|=1.922e-15 @ 7.75
+ArcCosh[x]           valid=  65/65   nonfinite=0   max|re|=1.107e-08 @ 1 max|im|=1.107e-08 @ 1
+LogisticSigmoid[x]   valid= 129/129  nonfinite=0   max|re|=1.221e-15 @ 8 max|im|=8.264e-16 @ -8
+x                    valid= 129/129  nonfinite=0   max|re|=0.000e+00 @ 0 max|im|=0.000e+00 @ 0
+
+Worst real error : ArcSin[x] -> 1.891e-08 at x=-1
+Worst imag error : ArcSin[x] -> 3.199e-08 at x=-1

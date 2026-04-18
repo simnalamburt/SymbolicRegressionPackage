@@ -13,7 +13,7 @@ def eml(x, y):
 
 def eml_f(x, y):
     with np.errstate(all="ignore"):
-        return eml(eml(1,eml(eml(1,x),1)),eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,1),1))),1)),eml(eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,eml(eml(1,eml(eml(1,eml(1,eml(eml(1,1),1))),1)),eml(1,1))),1))),1)),eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,1),1))),1)),eml(eml(1,eml(eml(1,y),1)),1)),1)),1),1)),1))
+        return eml(eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,y),1))),1)),eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,1),1))),1)),eml(eml(1,eml(eml(1,eml(1,eml(eml(1,x),1))),1)),1)),1)),1),1)
 
 
 def ref_plus(x, y): return x + y
@@ -28,7 +28,7 @@ def ref_hypot_xy(x, y): return np.hypot(x, y)
 
 def ref_fn(x, y):
     with np.errstate(all="ignore"):
-        return ref_subtract(x, y)
+        return ref_power(x, y)
 
 
 def is_int_like(x):
@@ -36,7 +36,7 @@ def is_int_like(x):
 
 
 def in_domain(x, y):
-    return True
+    return ((x > 0.0) or (math.isclose(x, 0.0, abs_tol=1e-12) and y > 0.0) or (x < 0.0 and is_int_like(y)))
 
 
 def ordered_u64(x):
@@ -54,11 +54,11 @@ def ulp_distance(a, b):
 
 ulp_floor = 1e-12
 x_min = float(-8)
-x_max = float(8)
-x_step = float(0.5)
-y_min = float(-8)
-y_max = float(8)
-y_step = float(0.5)
+x_max = float(-8)
+x_step = float(1)
+y_min = float(24)
+y_max = float(24)
+y_step = float(1)
 x_steps = int(round((x_max - x_min) / x_step))
 y_steps = int(round((y_max - y_min) / y_step))
 
@@ -117,9 +117,9 @@ for i in range(x_steps + 1):
             max_ulp_re = max(max_ulp_re, ulp_re)
             n_ulp += 1
 
-print(f"expr        : Subtract[x,y]")
+print(f"expr        : Power[x,y]")
 print(f"function    : eml_f")
-print(f"reference   : x - y")
+print(f"reference   : np.power(x, y)")
 print(f"range x     : [{x_min:g}, {x_max:g}], step={x_step:g}")
 print(f"range y     : [{y_min:g}, {y_max:g}], step={y_step:g}")
 print(f"samples     : {n}")
