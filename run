@@ -1,0 +1,2 @@
+#!/bin/bash
+WolframKernel='/Applications/Wolfram Engine.app/Contents/Resources/Wolfram Player.app/Contents/MacOS/WolframKernel' exec /opt/homebrew/bin/wolframscript -file $1
